@@ -38,7 +38,7 @@ export default async function Home() {
       <section className={styles.infoSection}>
         <h2>ㅤ최근 패치내역</h2>
         <p>
-          <span className={styles.patchDate}>ㅤ • 2026년 12월 24일</span> 2부 슬롯 재련 계산기 추가, 상급 재련 종료
+          <span className={styles.patchDate}>ㅤ • 2026년 12월 24일</span> 2부 슬롯 재련 계산기와 레이드 보상 적용, 상급 재련 종료
         </p>
         <p>
           <span className={styles.patchDate}>ㅤ • 2026년 08월 12일</span> 완갑 업데이트

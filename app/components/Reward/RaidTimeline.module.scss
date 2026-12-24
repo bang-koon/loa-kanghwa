@@ -1,6 +1,6 @@
 .timelineWrapper {
   width: 95%;
-  max-width: 1200px;
+  max-width: 900px;
   margin: 10px auto 30px auto;
   // overflow-x: auto;
   padding: 16px 0;
@@ -23,8 +23,7 @@
 .timelineContainer {
   display: flex;
   flex-direction: column;
-  min-width: 1100px;
-  padding: 0 24px;
+    padding: 0 24px;
 }
 
 .headerRow {
@@ -119,7 +118,7 @@
   flex-direction: column;
   align-items: center;
   width: 95px;
-  height: 100px;
+  height: 120px;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
   transition: all 0.2s ease;
   position: relative;
@@ -149,7 +148,7 @@
   flex-direction: column;
   align-items: center;
   padding: 4px 0;
-  height: 36px;
+  height: 54px;
 }
 
 .difficulty {
@@ -237,66 +236,9 @@
   color: #d48806;
 }
 
-.weeklyGoldRow {
-  display: flex;
-  margin-top: 12px;
-  padding-top: 16px;
-  border-top: 2px solid #f1f3f5;
-  background: #f8f9fa;
-  border-radius: 8px;
-  padding: 12px;
-}
-
-.goldCell {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-}
-
-.goldStat {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  font-size: 12px;
-}
-
-.goldLabelTotal {
+.bound {
+  font-size: 11px;
   color: #868e96;
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.goldLabel {
-  color: #adb5bd;
-  font-size: 11px;
-}
-
-.goldTotal {
-  color: #d48806;
-  font-weight: 800;
-  font-size: 15px;
-  margin-top: 2px;
-}
-
-.goldTrade {
-  color: #495057;
-  font-weight: 600;
-  font-size: 13px;
-}
-
-.goldBound {
-  color: #e03131;
-  font-weight: 600;
-  font-size: 13px;
-}
-
-.note {
-  font-size: 11px;
-  color: #adb5bd;
-  margin-top: 12px;
-  padding: 0 24px;
 }
 
 .credit {
@@ -317,21 +259,31 @@
   }
 }
 
-.detailButton {
-  padding: 4px 14px;
-  background-color: #ffffff;
-  border: 1px solid #ced4da;
-  border-radius: 4px;
-  font-size: 12px;
-  font-weight: bold;
-  color: #495057;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  white-space: nowrap;
+@media (max-width: 704px) {
+  .timelineContainer {
+    padding: 0 8px;
+  }
 
-  &:hover {
-    background-color: #e9ecef;
-    color: #212529;
-    border-color: #adb5bd;
+  .rowLabel {
+    width: 60px;
+    padding-right: 6px;
+  }
+
+  .raidCard {
+    width: 96%;
+  }
+
+  .difficulty,
+  .bound {
+    font-size: 10px;
+  }
+
+  .gold {
+    font-size: 12px;
+  }
+
+  // 좁은 화면에서는 툴팁이 화면 밖으로 나가므로 '자세히' 화면에서 확인한다.
+  .tooltip {
+    display: none;
   }
 }
