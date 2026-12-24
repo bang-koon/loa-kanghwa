@@ -1,15 +1,33 @@
 "use client";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import styles from "./RaidTimeline.module.scss";
 import { RAID_LEVELS, RAIDS, RaidMode } from "@/app/lib/raid/data";
 
 const raidNames = Array.from(new Set(RAIDS.map((raid) => raid.name)));
+
+// 좁은 화면에서 설명이 화면 밖으로 나가지 않도록 열 위치에 따라 정렬을 바꾼다.
+const TOOLTIP_ALIGNS = [styles.alignLeft, styles.alignLeft, "", styles.alignRight, styles.alignRight];
 
 interface Props {
   mode: RaidMode;
 }
 
 export default function RaidTimeline({ mode }: Props) {
+  // 터치 기기에서 탭으로 연 카드. 마우스를 쓰는 기기는 hover로 보여준다.
+  const [openCard, setOpenCard] = useState<string | null>(null);
+
+  useEffect(() => setOpenCard(null), [mode]);
+
+  useEffect(() => {
+    if (!openCard) return;
+    // 스크롤할 때는 pointerup 대신 pointercancel이 발생하므로 설명이 닫히지 않는다.
+    const closeOnOutsideTap = (event: PointerEvent) => {
+      if (!(event.target as Element).closest(`.${styles.raidCard}`)) setOpenCard(null);
+    };
+    document.addEventListener("pointerup", closeOnOutsideTap);
+    return () => document.removeEventListener("pointerup", closeOnOutsideTap);
+  }, [openCard]);
+
   return (
     <div className={styles.timelineWrapper}>
       <div className={styles.timelineContainer}>
@@ -25,22 +43,27 @@ export default function RaidTimeline({ mode }: Props) {
 
         {/* Raid Rows */}
         {raidNames.map((name) => (
-          <div key={name} className={styles.raidRow}>
+          <div key={name} className={`${styles.raidRow} ${openCard?.startsWith(`${name}-`) ? styles.openRow : ""}`}>
             <div className={styles.rowLabel}>{name}</div>
             <div className={styles.cellsWrapper}>
               {/* Background track line */}
               <div className={styles.trackLine} />
 
-              {RAID_LEVELS.map((level) => {
+              {RAID_LEVELS.map((level, levelIndex) => {
                 const raid = RAIDS.find((r) => r.name === name && r.mode === mode && r.itemLevel === level);
                 if (!raid) return <div key={level} className={styles.cell} />;
 
+                const cardKey = `${name}-${level}`;
+                const isOpen = openCard === cardKey;
                 const gold = raid.gates.reduce((sum, gate) => sum + gate.gold, 0);
                 const boundGold = raid.gates.reduce((sum, gate) => sum + gate.boundGold, 0);
 
                 return (
-                  <div key={level} className={styles.cell}>
-                    <div className={styles.raidCard}>
+                  <div key={level} className={`${styles.cell} ${isOpen ? styles.openCell : ""}`}>
+                    <div
+                      className={`${styles.raidCard} ${isOpen ? styles.open : ""}`}
+                      onClick={() => setOpenCard(isOpen ? null : cardKey)}
+                    >
                       <div className={styles.imageBox} style={{ backgroundImage: `url(/raid/${raid.image})` }} />
                       <div className={styles.cardInfo}>
                         <span className={styles.difficulty}>{raid.difficulty}</span>
@@ -54,7 +77,7 @@ export default function RaidTimeline({ mode }: Props) {
                         </span>
                       </div>
 
-                      <div className={styles.tooltip}>
+                      <div className={`${styles.tooltip} ${TOOLTIP_ALIGNS[levelIndex]}`}>
                         <div>최소 전투력 {raid.combatPower.toLocaleString()}</div>
                         {raid.gates.map((gate, index) => (
                           <div key={index} className={styles.tooltipRow}>

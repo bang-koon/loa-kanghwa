@@ -193,10 +193,35 @@
   }
 }
 
-.raidCard:hover .tooltip {
+@mixin showTooltip {
   opacity: 1;
   visibility: visible;
   top: calc(100% + 8px);
+}
+
+@media (hover: hover) {
+  .raidCard:hover .tooltip {
+    @include showTooltip;
+  }
+}
+
+@media (hover: none) {
+  .raidCard {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .raidCard.open .tooltip {
+    @include showTooltip;
+  }
+
+  .raidRow.openRow {
+    z-index: 11;
+  }
+
+  .cell.openCell {
+    z-index: 21;
+  }
 }
 
 .tooltipRow {
@@ -288,9 +313,25 @@
   }
 }
 
-// 좁은 화면에서는 툴팁이 화면 밖으로 나가므로 '자세히' 화면에서 확인한다.
 @media (max-width: 800px) {
-  .tooltip {
-    display: none;
+  .tooltip.alignLeft {
+    left: 0;
+    transform: none;
+
+    &::after {
+      left: 28px;
+    }
+  }
+
+  .tooltip.alignRight {
+    left: auto;
+    right: 0;
+    transform: none;
+
+    &::after {
+      left: auto;
+      right: 28px;
+      transform: translateX(50%);
+    }
   }
 }
