@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
 import styles from "./RefineSelector.module.scss";
 import { MAX_STAGE, SLOTS } from "@/app/lib/slotRefine/data";
 
@@ -107,24 +106,6 @@ const RefineSelector = ({ selection, setSelection }: RefineSelectorProps) => {
               })}
             </React.Fragment>
           ))}
-        </div>
-      </div>
-      <div className={styles.notice}>
-        <div className={styles.noticeHeader}>
-          <Image src="/reward/infoCircle.svg" alt="" width={14} height={14} />
-          <span className={styles.noticeTitle}>미확인 수치 안내</span>
-        </div>
-        <div className={styles.noticeContent}>
-          <span>
-            {" "}
-            • 단계별 확률과 비용은 공식 발표가 없어 팬사이트{" "}
-            <a href="https://loalogol.kr/refining" target="_blank" rel="noreferrer">
-              로아로골
-            </a>
-            의 값을 사용합니다. (2026.12.24 확인) 실제 게임과 다를 수 있습니다.
-          </span>
-          <span> • 위대한 불씨와 위대한 바늘은 성공률과 장인의 기운을 2배로 계산합니다. (팬사이트 2곳 일치)</span>
-          <span> • 무기 15, 17, 19, 21~25단계와 완갑 11~25단계는 로아로골에서만 확인한 값입니다.</span>
         </div>
       </div>
     </div>
