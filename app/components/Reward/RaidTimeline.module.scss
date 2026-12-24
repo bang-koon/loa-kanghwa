@@ -1,6 +1,7 @@
 .timelineWrapper {
-  width: 95%;
-  max-width: 765px;
+  // Reward의 .container(버튼 줄, Notice)와 좌우 끝을 맞춘다.
+  width: 90%;
+  max-width: 750px;
   margin: -16px auto 0 auto; // 위쪽 버튼 영역의 여백과 합쳐 24px
   // overflow-x: auto;
   padding: 20px 0 16px;
@@ -63,7 +64,7 @@
   font-size: 13px;
   font-weight: 600;
   color: #868e96;
-  white-space: pre-wrap;
+  word-break: keep-all;
   padding-right: 12px;
   line-height: 1.4;
 }
@@ -117,7 +118,6 @@
   flex-direction: column;
   align-items: center;
   width: 104px;
-  height: 154px;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
   transition: all 0.2s ease;
   position: relative;
@@ -133,7 +133,7 @@
 
 .imageBox {
   width: 100%;
-  flex: 1;
+  aspect-ratio: 102 / 92;
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -264,6 +264,7 @@
 .bound {
   font-size: 11px;
   color: #868e96;
+  white-space: nowrap;
 }
 
 .credit {
@@ -290,17 +291,20 @@
   }
 
   .timelineContainer {
-    padding: 0 8px;
+    padding: 0 4px;
   }
 
   .rowLabel {
-    width: 60px;
-    padding-right: 6px;
+    width: 54px;
+    padding: 0 4px;
   }
 
   .raidCard {
     width: 96%;
-    height: 154px;
+  }
+
+  .cardInfo {
+    height: 50px;
   }
 
   .difficulty,
@@ -310,6 +314,16 @@
 
   .gold {
     font-size: 12px;
+  }
+
+  .credit {
+    padding: 0 8px;
+  }
+}
+
+@media (max-width: 340px) {
+  .bound {
+    font-size: 9px;
   }
 }
 
