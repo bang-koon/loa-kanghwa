@@ -1,14 +1,13 @@
 .timelineWrapper {
   width: 95%;
-  max-width: 900px;
-  margin: 10px auto 30px auto;
+  max-width: 765px;
+  margin: -16px auto 0 auto; // 위쪽 버튼 영역의 여백과 합쳐 24px
   // overflow-x: auto;
-  padding: 16px 0;
+  padding: 20px 0 16px;
   background: #ffffff;
   border-radius: 12px;
   border: 1px solid #e9ecef;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
-  zoom: 0.85;
 
   /* Scrollbar styles */
   &::-webkit-scrollbar {
@@ -56,7 +55,7 @@
 }
 
 .rowLabel {
-  width: 160px;
+  width: 110px;
   flex-shrink: 0;
   display: flex;
   align-items: center;
@@ -71,7 +70,7 @@
 
 .raidRow {
   display: flex;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
   position: relative;
   z-index: 1;
 
@@ -117,8 +116,8 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: 95px;
-  height: 120px;
+  width: 104px;
+  height: 144px;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
   transition: all 0.2s ease;
   position: relative;
@@ -147,12 +146,13 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 4px 0;
-  height: 54px;
+  justify-content: center;
+  gap: 2px;
+  height: 66px;
 }
 
 .difficulty {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   color: #495057;
 }
@@ -231,7 +231,7 @@
 }
 
 .gold {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
   color: #d48806;
 }
@@ -260,6 +260,10 @@
 }
 
 @media (max-width: 704px) {
+  .timelineWrapper {
+    zoom: 0.85;
+  }
+
   .timelineContainer {
     padding: 0 8px;
   }
@@ -271,6 +275,7 @@
 
   .raidCard {
     width: 96%;
+    height: 144px;
   }
 
   .difficulty,
@@ -281,8 +286,10 @@
   .gold {
     font-size: 12px;
   }
+}
 
-  // 좁은 화면에서는 툴팁이 화면 밖으로 나가므로 '자세히' 화면에서 확인한다.
+// 좁은 화면에서는 툴팁이 화면 밖으로 나가므로 '자세히' 화면에서 확인한다.
+@media (max-width: 800px) {
   .tooltip {
     display: none;
   }
