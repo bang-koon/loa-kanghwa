@@ -77,7 +77,7 @@ function calculateStage(
   const { stone, fusion, booster, silver, gold } = STAGE_COST[category][stage];
   const baseCost = gold + stone * prices[STONE[category]] + fusion * prices[FUSION];
   const { cost, tries, boosted } = calculateAttempts(
-    SUCCESS_RATE[stage],
+    SUCCESS_RATE[category][stage],
     baseCost,
     booster * prices[BOOSTER[category]],
     strategy,

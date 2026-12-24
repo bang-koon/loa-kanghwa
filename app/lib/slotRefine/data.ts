@@ -13,7 +13,8 @@ export const MAX_STAGE = 25;
 // 실패 1회당 장인의 기운 증가량 = 해당 시도의 성공률 / 2.15
 export const JANGIN_DIVIDER = 2.15;
 
-// 위대한 불씨/바늘 투입 시 성공률 배율. 게임 화면으로 확인하지 못한 값이다.
+// 위대한 불씨/바늘 투입 시 성공률 배율. 실패 시 쌓이는 장인의 기운도 같은 배율로 늘어난다.
+// 로아로골과 로아스플릿(8, 13, 15단계 확인)이 같은 값을 쓴다. 공식 발표 수치는 아니다.
 export const BOOSTER_MULTIPLIER = 2;
 
 export const SLOTS: { name: string; category: SlotCategory }[] = [
@@ -55,8 +56,10 @@ export const MATERIAL_ICONS: Record<string, string> = {
 
 // 아래 확률과 비용의 키는 모두 목표 단계다. (24 = 23 → 24단계)
 // 출처: https://loalogol.kr/refining (팬사이트, 2026-12-24 확인). 공식 발표 수치가 아니다.
-// 방어구 24, 25단계만 게임 화면 값(https://loasplit.co.kr/refining)과 일치하는 것을 확인했다.
-export const SUCCESS_RATE: Record<number, number> = {
+// 게임 화면을 옮긴 로아스플릿(https://loasplit.co.kr/refining)과 방어구 1~17, 24, 25단계, 무기 20단계가 일치한다.
+// 무기 15, 17, 19, 21~25단계와 완갑 11~25단계는 로아로골 외에 대조할 곳이 없었다.
+// 특히 무기 15단계 비용은 앞뒤 단계의 평균과 같아 추정값일 수 있다.
+const BASE_SUCCESS_RATE: Record<number, number> = {
   1: 0.3,
   2: 0.3,
   3: 0.3,
@@ -84,7 +87,32 @@ export const SUCCESS_RATE: Record<number, number> = {
   25: 0.01,
 };
 
-// 확인하지 못한 단계는 추정값을 넣지 않고 비워 둔다. 비어 있는 단계는 화면에서 선택할 수 없다.
+// 완갑은 11단계부터 무기, 방어구와 성공률이 다르다.
+const GAUNTLET_SUCCESS_RATE: Record<number, number> = {
+  ...BASE_SUCCESS_RATE,
+  11: 0.1,
+  12: 0.1,
+  13: 0.1,
+  14: 0.1,
+  15: 0.1,
+  16: 0.06,
+  17: 0.06,
+  18: 0.06,
+  19: 0.06,
+  20: 0.06,
+  21: 0.03,
+  22: 0.03,
+  23: 0.03,
+  24: 0.03,
+  25: 0.03,
+};
+
+export const SUCCESS_RATE: Record<SlotCategory, Record<number, number>> = {
+  weapon: BASE_SUCCESS_RATE,
+  gauntlet: GAUNTLET_SUCCESS_RATE,
+  armor: BASE_SUCCESS_RATE,
+};
+
 export const STAGE_COST: Record<SlotCategory, Record<number, StageCost>> = {
   weapon: {
     1: { stone: 273, fusion: 10, booster: 20, silver: 43717, gold: 2888 },
@@ -101,9 +129,17 @@ export const STAGE_COST: Record<SlotCategory, Record<number, StageCost>> = {
     12: { stone: 486, fusion: 22, booster: 25, silver: 76864, gold: 5084 },
     13: { stone: 542, fusion: 26, booster: 25, silver: 76864, gold: 5649 },
     14: { stone: 574, fusion: 27, booster: 25, silver: 76864, gold: 6006 },
+    15: { stone: 626, fusion: 30, booster: 25, silver: 76864, gold: 6552 },
     16: { stone: 678, fusion: 32, booster: 25, silver: 76864, gold: 7099 },
+    17: { stone: 710, fusion: 33, booster: 30, silver: 76864, gold: 7466 },
     18: { stone: 766, fusion: 37, booster: 30, silver: 76864, gold: 8049 },
+    19: { stone: 816, fusion: 39, booster: 30, silver: 76864, gold: 8632 },
     20: { stone: 822, fusion: 40, booster: 30, silver: 76864, gold: 8653 },
+    21: { stone: 874, fusion: 42, booster: 30, silver: 78102, gold: 9252 },
+    22: { stone: 902, fusion: 44, booster: 40, silver: 78102, gold: 9595 },
+    23: { stone: 958, fusion: 46, booster: 40, silver: 78102, gold: 10178 },
+    24: { stone: 982, fusion: 48, booster: 50, silver: 78102, gold: 10462 },
+    25: { stone: 1036, fusion: 51, booster: 50, silver: 79005, gold: 11029 },
   },
   gauntlet: {
     1: { stone: 502, fusion: 33, booster: 30, silver: 318224, gold: 7885 },
@@ -116,6 +152,21 @@ export const STAGE_COST: Record<SlotCategory, Record<number, StageCost>> = {
     8: { stone: 566, fusion: 40, booster: 40, silver: 318224, gold: 9604 },
     9: { stone: 584, fusion: 40, booster: 40, silver: 318224, gold: 9604 },
     10: { stone: 614, fusion: 40, booster: 40, silver: 318224, gold: 9604 },
+    11: { stone: 534, fusion: 40, booster: 40, silver: 318224, gold: 9604 },
+    12: { stone: 552, fusion: 41, booster: 40, silver: 318224, gold: 9981 },
+    13: { stone: 574, fusion: 42, booster: 40, silver: 318224, gold: 10370 },
+    14: { stone: 596, fusion: 45, booster: 40, silver: 318224, gold: 10785 },
+    15: { stone: 620, fusion: 46, booster: 40, silver: 318224, gold: 10826 },
+    16: { stone: 580, fusion: 46, booster: 50, silver: 318224, gold: 10826 },
+    17: { stone: 602, fusion: 48, booster: 50, silver: 318224, gold: 11257 },
+    18: { stone: 624, fusion: 51, booster: 50, silver: 318224, gold: 11701 },
+    19: { stone: 648, fusion: 53, booster: 50, silver: 318224, gold: 12167 },
+    20: { stone: 672, fusion: 54, booster: 50, silver: 318224, gold: 12267 },
+    21: { stone: 630, fusion: 54, booster: 50, silver: 318224, gold: 12267 },
+    22: { stone: 652, fusion: 57, booster: 50, silver: 381575, gold: 12757 },
+    23: { stone: 676, fusion: 60, booster: 50, silver: 390994, gold: 13258 },
+    24: { stone: 700, fusion: 64, booster: 50, silver: 454345, gold: 13780 },
+    25: { stone: 726, fusion: 67, booster: 50, silver: 465447, gold: 14325 },
   },
   armor: {
     1: { stone: 254, fusion: 2, booster: 20, silver: 26190, gold: 1747 },
@@ -141,7 +192,7 @@ export const STAGE_COST: Record<SlotCategory, Record<number, StageCost>> = {
     21: { stone: 774, fusion: 25, booster: 30, silver: 46816, gold: 5551 },
     22: { stone: 794, fusion: 26, booster: 40, silver: 46816, gold: 5778 },
     23: { stone: 842, fusion: 27, booster: 40, silver: 46816, gold: 6096 },
-    24: { stone: 854, fusion: 28, booster: 40, silver: 46816, gold: 6287 },
-    25: { stone: 900, fusion: 30, booster: 40, silver: 46816, gold: 6597 },
+    24: { stone: 854, fusion: 28, booster: 50, silver: 46816, gold: 6287 },
+    25: { stone: 900, fusion: 30, booster: 50, silver: 47380, gold: 6597 },
   },
 };

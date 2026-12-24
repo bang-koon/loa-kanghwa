@@ -103,11 +103,6 @@
     color: white;
   }
 
-  &.unavailable {
-    cursor: not-allowed;
-    background: repeating-linear-gradient(135deg, #f3f3f3, #f3f3f3 4px, #e2e2e2 4px, #e2e2e2 8px);
-  }
-
   &.draggingAdd {
     background-color: #5bc0de;
   }

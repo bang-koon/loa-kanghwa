@@ -104,7 +104,7 @@ const Reward = () => {
               className={`${styles.tab} ${mode === item ? styles.active : ""}`}
               onClick={() => setMode(item)}
             >
-              {item} 모드
+              {item}
             </button>
           ))}
         </div>
@@ -199,8 +199,15 @@ const Reward = () => {
                 <a href="https://loalogol.kr" target="_blank" rel="noreferrer">
                   로아로골
                 </a>
-                의 값을 사용합니다. 실제 게임과 다를 수 있습니다.
+                과{" "}
+                <a href="https://loacheck.com/raid-info" target="_blank" rel="noreferrer">
+                  로아체크
+                </a>
+                에서 일치한 값을 사용합니다. 실제 게임과 다를 수 있습니다.
               </span>
+            )}
+            {viewMode === "classic" && (
+              <span>• 운명의 성장 주화는 사이트마다 이름이 달라(로아체크는 클리어 메달) 이름을 확인하고 있습니다.</span>
             )}
             <span>• 장비와 장신구 획득 수량은 확인되지 않아 표시하지 않습니다.</span>
           </div>

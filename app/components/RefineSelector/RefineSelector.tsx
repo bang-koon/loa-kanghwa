@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import styles from "./RefineSelector.module.scss";
-import { MAX_STAGE, SLOTS, STAGE_COST } from "@/app/lib/slotRefine/data";
+import { MAX_STAGE, SLOTS } from "@/app/lib/slotRefine/data";
 
 interface Cell {
   slotIndex: number;
@@ -17,8 +17,6 @@ interface RefineSelectorProps {
 
 const STAGES = Array.from({ length: MAX_STAGE }, (_, i) => i + 1);
 
-const isAvailable = ({ slotIndex, stage }: Cell) => stage in STAGE_COST[SLOTS[slotIndex].category];
-
 const getCellsInRange = (start: Cell, end: Cell): Cell[] => {
   const cells: Cell[] = [];
   for (let slotIndex = 0; slotIndex < SLOTS.length; slotIndex++) {
@@ -26,8 +24,7 @@ const getCellsInRange = (start: Cell, end: Cell): Cell[] => {
       continue;
     }
     for (let stage = Math.min(start.stage, end.stage); stage <= Math.max(start.stage, end.stage); stage++) {
-      const cell = { slotIndex, stage };
-      if (isAvailable(cell)) cells.push(cell);
+      cells.push({ slotIndex, stage });
     }
   }
   return cells;
@@ -69,8 +66,6 @@ const RefineSelector = ({ selection, setSelection }: RefineSelectorProps) => {
   );
 
   const getCellClassName = (cell: Cell) => {
-    if (!isAvailable(cell)) return `${styles.gradeCell} ${styles.unavailable}`;
-
     let className = styles.gradeCell;
     if (isSelected(cell)) className += ` ${styles.selected}`;
     if (drag && draggedCells.has(`${cell.slotIndex}-${cell.stage}`)) {
@@ -104,7 +99,7 @@ const RefineSelector = ({ selection, setSelection }: RefineSelectorProps) => {
                   <div
                     key={stage}
                     className={getCellClassName(cell)}
-                    title={isAvailable(cell) ? `${name} ${stage - 1} → ${stage}단계` : "수치 미확인"}
+                    title={`${name} ${stage - 1} → ${stage}단계`}
                     onMouseDown={() => handleMouseDown(cell)}
                     onMouseMove={() => handleMouseMove(cell)}
                   ></div>
@@ -128,9 +123,8 @@ const RefineSelector = ({ selection, setSelection }: RefineSelectorProps) => {
             </a>
             의 값을 사용합니다. (2026.12.24 확인) 실제 게임과 다를 수 있습니다.
           </span>
-          <span> • 위대한 불씨와 위대한 바늘은 성공률이 2배가 된다고 가정했습니다. (미확인)</span>
-          <span> • 완갑의 성공률은 무기와 같다고 가정했습니다. (미확인)</span>
-          <span> • 빗금 칸은 수치를 확인하지 못한 단계라 선택할 수 없습니다.</span>
+          <span> • 위대한 불씨와 위대한 바늘은 성공률과 장인의 기운을 2배로 계산합니다. (팬사이트 2곳 일치)</span>
+          <span> • 무기 15, 17, 19, 21~25단계와 완갑 11~25단계는 로아로골에서만 확인한 값입니다.</span>
         </div>
       </div>
     </div>
