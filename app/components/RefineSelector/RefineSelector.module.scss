@@ -2,7 +2,7 @@
   // Desktop: shrink-to-fit to remove right-side empty space
   width: fit-content;
   // But don't allow it to become excessively wide
-  max-width: 750px;
+  max-width: min(1102px, 94vw);
 
   // Common styles
   padding: 20px;
@@ -18,60 +18,29 @@
   }
 }
 
-.tierControl {
+.toolbar {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
+  justify-content: space-between;
   gap: 8px 14px;
-}
+  font-size: 14px;
+  color: #666;
 
-.tierButtons {
-  display: flex;
-  gap: 6px;
   button {
+    flex-shrink: 0;
     padding: 8px 16px;
     border: 1px solid #ddd;
     background-color: #fff;
     color: #444;
     cursor: pointer;
     border-radius: 4px;
-    font-size: 16px;
-    transition:
-      background-color 0.3s,
-      color 0.3s;
+    font-size: 14px;
 
     &:hover {
       background-color: #f5f5f5;
       border-color: #ccc;
     }
-
-    &.active {
-      background-color: #333;
-      color: white;
-      border-color: #333;
-
-      &:hover {
-        background-color: #222;
-        border-color: #222;
-      }
-    }
   }
-}
-
-.selectWrapper {
-  display: inline-block;
-}
-
-.subTierSelect {
-  appearance: none;
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  padding: 8px 40px 8px 12px; // Right padding for custom arrow
-  background-color: #fff;
-  color: #444;
-  border: 1px solid #ddd;
-  border-radius: 4px;
-  cursor: pointer;
 }
 
 .gridContainer {
@@ -134,6 +103,11 @@
     color: white;
   }
 
+  &.unavailable {
+    cursor: not-allowed;
+    background: repeating-linear-gradient(135deg, #f3f3f3, #f3f3f3 4px, #e2e2e2 4px, #e2e2e2 8px);
+  }
+
   &.draggingAdd {
     background-color: #5bc0de;
   }
@@ -141,149 +115,6 @@
   &.draggingSubtract {
     background-color: #d9534f;
     color: white;
-  }
-}
-
-.disabledCell {
-  border-right: 1px solid #eee;
-  border-bottom: 1px solid #eee;
-  background-color: #f9f9f9;
-}
-
-// ── 접이식 상급재련 섹션 ──
-.advancedRefineSection {
-  margin-top: 12px;
-  border-top: 1px solid #eee;
-}
-
-.advancedRefineToggle {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  padding: 12px 0 6px 0;
-  border: none;
-  background: none;
-  cursor: pointer;
-  font-size: 14px;
-  font-weight: 600;
-  color: #666;
-  transition: color 0.2s;
-
-  &:hover {
-    color: #333;
-  }
-
-  &.active {
-    color: #337ab7;
-  }
-
-  &.open {
-    color: #333;
-  }
-}
-
-.toggleArrow {
-  display: inline-block;
-  font-size: 14px;
-  transition: transform 0.3s ease;
-
-  &.open {
-    transform: rotate(180deg);
-  }
-}
-
-.advancedRefineContentWrapper {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 0.3s ease;
-
-  &.open {
-    grid-template-rows: 1fr;
-  }
-}
-
-.advancedRefineContent {
-  overflow: hidden;
-}
-
-.customSelect {
-  position: relative;
-  display: inline-block;
-  width: max-content;
-  max-width: min(100%, 320px);
-  font-size: 14px;
-  user-select: none;
-}
-
-@keyframes selectFlash {
-  50% {
-    border-color: #1f1282;
-    box-shadow: 0 0 0 2px rgba(51, 122, 183, 0.2);
-  }
-}
-
-.selectedOption {
-  position: relative;
-  height: 37px;
-  appearance: none;
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  padding: 8px 28px 8px 10px;
-  background-color: #fff;
-  color: #444;
-  border: 1px solid #ddd;
-  border-radius: 4px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  white-space: nowrap;
-
-  &.selectActive {
-    animation: selectFlash 0.4s ease-out;
-  }
-}
-
-.dropdownArrow {
-  position: absolute;
-  top: 50%;
-  right: 10px;
-  transform: translateY(-50%);
-  width: 0;
-  height: 0;
-  border-left: 5px solid transparent;
-  border-right: 5px solid transparent;
-  border-top: 6px solid #555;
-  pointer-events: none;
-}
-
-.optionsList {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  min-width: 100%;
-  width: max-content;
-  max-width: min(100vw - 24px, 320px);
-  background-color: #fff;
-  border: 1px solid #ddd;
-  border-radius: 4px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  z-index: 100; /* Ensure it appears above other content */
-  max-height: 200px; /* Limit height for scroll */
-  overflow-y: auto; /* Enable scrolling for many options */
-}
-
-.optionItem {
-  padding: 8px 12px;
-  color: #444;
-  cursor: pointer;
-
-  &:hover {
-    background-color: #f0f0f0;
   }
 }
 
@@ -320,4 +151,8 @@
   gap: 6px;
   padding-left: 22px; /* icon + gap */
   font-size: 13px;
+
+  a {
+    text-decoration: underline;
+  }
 }
