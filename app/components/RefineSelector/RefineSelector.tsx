@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import styles from "./RefineSelector.module.scss";
 import { MAX_STAGE, SLOTS } from "@/app/lib/slotRefine/data";
 
@@ -106,6 +107,15 @@ const RefineSelector = ({ selection, setSelection }: RefineSelectorProps) => {
               })}
             </React.Fragment>
           ))}
+        </div>
+      </div>
+      <div className={styles.notice}>
+        <div className={styles.noticeHeader}>
+          <Image src="/reward/infoCircle.svg" alt="" width={14} height={14} />
+          <span className={styles.noticeTitle}>Notice</span>
+        </div>
+        <div className={styles.noticeContent}>
+          <span>• 일부 수치는 비공식 자료 기준이며 실제와 다를 수 있습니다.</span>
         </div>
       </div>
     </div>
