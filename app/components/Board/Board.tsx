@@ -93,7 +93,7 @@ const Board = ({ selection, materials: { prices, updatedAt } }: BoardProps) => {
         ))}
       </div>
       <div className={styles.subInfo}>
-        <span>실링 {formatNumber(current.silver)} (골드 합계에서 제외)</span>
+        <span>실링 {formatNumber(current.silver)}</span>
         <span>
           시세 기준{" "}
           {new Date(updatedAt).toLocaleString("ko-KR", {
