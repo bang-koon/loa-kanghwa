@@ -26,7 +26,7 @@ export const RAID_GOLD_SOURCE =
 
 // materials 수량의 출처: https://loalogol.kr (팬사이트, 2026-12-24 확인). 공식 발표 수치가 아니다.
 // https://loacheck.com/raid-info 와 전 항목, 모코코 위키와 세르카 항목의 수량이 일치한다.
-// "운명의 성장 주화"는 로아체크에서 "클리어 메달"로 표기해 이름이 확정되지 않았다.
+// "운명의 성장 주화"는 로아체크에서 "클리어 메달"로 표기하지만, 2부 보상 이름은 운명의 성장 주화로 확인했다. (2026-12-25)
 export const RAIDS: Raid[] = [
   {
     name: "지평의 성당",
