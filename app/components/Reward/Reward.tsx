@@ -161,7 +161,7 @@ const Reward = () => {
                 <div className={styles.raidTable}>
                   <div className={`${styles.row} ${styles.headerRow}`}>
                     <div className={`${styles.headerCol} ${styles.gateCol}`}>관문</div>
-                    <div className={`${styles.headerCol} ${styles.materialCol}`}>보상 (미확인)</div>
+                    <div className={`${styles.headerCol} ${styles.materialCol}`}>보상</div>
                     <div className={`${styles.headerCol} ${styles.goldCol}`}>더보기 골드</div>
                     <div className={`${styles.headerCol} ${styles.goldCol}`}>골드</div>
                   </div>
