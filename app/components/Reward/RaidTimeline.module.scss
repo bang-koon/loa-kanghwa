@@ -1,14 +1,14 @@
 .timelineWrapper {
-  width: 95%;
-  max-width: 1200px;
-  margin: 10px auto 30px auto;
+  // Reward의 .container(버튼 줄, Notice)와 좌우 끝을 맞춘다.
+  width: 90%;
+  max-width: 750px;
+  margin: -16px auto 0 auto; // 위쪽 버튼 영역의 여백과 합쳐 24px
   // overflow-x: auto;
-  padding: 16px 0;
+  padding: 20px 0 16px;
   background: #ffffff;
   border-radius: 12px;
   border: 1px solid #e9ecef;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
-  zoom: 0.85;
 
   /* Scrollbar styles */
   &::-webkit-scrollbar {
@@ -23,8 +23,7 @@
 .timelineContainer {
   display: flex;
   flex-direction: column;
-  min-width: 1100px;
-  padding: 0 24px;
+    padding: 0 24px;
 }
 
 .headerRow {
@@ -57,7 +56,7 @@
 }
 
 .rowLabel {
-  width: 160px;
+  width: 110px;
   flex-shrink: 0;
   display: flex;
   align-items: center;
@@ -65,14 +64,14 @@
   font-size: 13px;
   font-weight: 600;
   color: #868e96;
-  white-space: pre-wrap;
+  word-break: keep-all;
   padding-right: 12px;
   line-height: 1.4;
 }
 
 .raidRow {
   display: flex;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
   position: relative;
   z-index: 1;
 
@@ -118,8 +117,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: 95px;
-  height: 100px;
+  width: 104px;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
   transition: all 0.2s ease;
   position: relative;
@@ -135,7 +133,7 @@
 
 .imageBox {
   width: 100%;
-  flex: 1;
+  aspect-ratio: 102 / 92;
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -148,12 +146,13 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 4px 0;
-  height: 36px;
+  justify-content: center;
+  gap: 2px;
+  height: 60px;
 }
 
 .difficulty {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   color: #495057;
 }
@@ -194,10 +193,35 @@
   }
 }
 
-.raidCard:hover .tooltip {
+@mixin showTooltip {
   opacity: 1;
   visibility: visible;
   top: calc(100% + 8px);
+}
+
+@media (hover: hover) {
+  .raidCard:hover .tooltip {
+    @include showTooltip;
+  }
+}
+
+@media (hover: none) {
+  .raidCard {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .raidCard.open .tooltip {
+    @include showTooltip;
+  }
+
+  .raidRow.openRow {
+    z-index: 11;
+  }
+
+  .cell.openCell {
+    z-index: 21;
+  }
 }
 
 .tooltipRow {
@@ -232,71 +256,15 @@
 }
 
 .gold {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
   color: #d48806;
 }
 
-.weeklyGoldRow {
-  display: flex;
-  margin-top: 12px;
-  padding-top: 16px;
-  border-top: 2px solid #f1f3f5;
-  background: #f8f9fa;
-  border-radius: 8px;
-  padding: 12px;
-}
-
-.goldCell {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-}
-
-.goldStat {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  font-size: 12px;
-}
-
-.goldLabelTotal {
+.bound {
+  font-size: 11px;
   color: #868e96;
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.goldLabel {
-  color: #adb5bd;
-  font-size: 11px;
-}
-
-.goldTotal {
-  color: #d48806;
-  font-weight: 800;
-  font-size: 15px;
-  margin-top: 2px;
-}
-
-.goldTrade {
-  color: #495057;
-  font-weight: 600;
-  font-size: 13px;
-}
-
-.goldBound {
-  color: #e03131;
-  font-weight: 600;
-  font-size: 13px;
-}
-
-.note {
-  font-size: 11px;
-  color: #adb5bd;
-  margin-top: 12px;
-  padding: 0 24px;
+  white-space: nowrap;
 }
 
 .credit {
@@ -317,21 +285,67 @@
   }
 }
 
-.detailButton {
-  padding: 4px 14px;
-  background-color: #ffffff;
-  border: 1px solid #ced4da;
-  border-radius: 4px;
-  font-size: 12px;
-  font-weight: bold;
-  color: #495057;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  white-space: nowrap;
+@media (max-width: 704px) {
+  .timelineWrapper {
+    zoom: 0.85;
+  }
 
-  &:hover {
-    background-color: #e9ecef;
-    color: #212529;
-    border-color: #adb5bd;
+  .timelineContainer {
+    padding: 0 4px;
+  }
+
+  .rowLabel {
+    width: 54px;
+    padding: 0 4px;
+  }
+
+  .raidCard {
+    width: 96%;
+  }
+
+  .cardInfo {
+    height: 50px;
+  }
+
+  .difficulty,
+  .bound {
+    font-size: 10px;
+  }
+
+  .gold {
+    font-size: 12px;
+  }
+
+  .credit {
+    padding: 0 8px;
+  }
+}
+
+@media (max-width: 340px) {
+  .bound {
+    font-size: 9px;
+  }
+}
+
+@media (max-width: 800px) {
+  .tooltip.alignLeft {
+    left: 0;
+    transform: none;
+
+    &::after {
+      left: 28px;
+    }
+  }
+
+  .tooltip.alignRight {
+    left: auto;
+    right: 0;
+    transform: none;
+
+    &::after {
+      left: auto;
+      right: 28px;
+      transform: translateX(50%);
+    }
   }
 }

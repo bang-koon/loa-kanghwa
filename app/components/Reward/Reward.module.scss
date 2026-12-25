@@ -126,6 +126,7 @@
 }
 
 .difficultyButton {
+  white-space: nowrap;
   font-size: 16px;
   padding: 8px 16px;
   border: 1px solid #ddd;
@@ -292,4 +293,30 @@
   font-size: 15px;
   padding-block: 4px;
   text-align: center;
+}
+
+.goldWithBound {
+  flex-direction: column;
+  gap: 2px;
+}
+
+.boundText {
+  font-size: 12px;
+  color: #868e96;
+}
+
+.noticeContent a {
+  text-decoration: underline;
+}
+
+@media (max-width: 704px) {
+  .raidHeader {
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .raidImage {
+    flex-shrink: 0;
+  }
 }

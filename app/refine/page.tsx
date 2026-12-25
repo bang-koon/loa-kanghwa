@@ -1,31 +1,15 @@
 import HomeClient from "@/app/components/HomeClient/HomeClient";
-import getOptimalRefineData from "@/app/lib/advancedRefine";
 import { getMaterialPrice } from "@/app/api/getMaterialPrice/getMaterialPrice";
-import { zeroBoundBookPrices } from "@/app/lib/utils";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "로아 강화 계산기 - 일반, 상급 재련 최적화 계산기",
-  description: "로아 재련 비용 계산과 최신 레이드 보상 정보를 한눈에!",
+  title: "로아 슬롯 재련 계산기 - 구간별 평균 비용",
+  description:
+    "로스트아크 2부 슬롯 재련의 구간별 평균 비용을 현재 시세로 계산합니다. 위대한 불씨와 위대한 바늘을 넣을 때와 안 넣을 때를 비교하세요.",
 };
+
 export default async function RefinePage() {
-  const materialsPrice = await getMaterialPrice();
-  const boundBookPrice = zeroBoundBookPrices(materialsPrice);
+  const materials = await getMaterialPrice();
 
-  // 4가지 시나리오 계산 (supportMode x boundBook)
-  const permanentAdvancedRefineData = getOptimalRefineData(materialsPrice, "permanent");
-  const permanentBoundBookAdvancedRefineData = getOptimalRefineData(boundBookPrice, "permanent");
-  const mokokoAdvancedRefineData = getOptimalRefineData(materialsPrice, "mokoko");
-  const mokokoBoundBookAdvancedRefineData = getOptimalRefineData(boundBookPrice, "mokoko");
-
-  return (
-    <HomeClient
-      materials={materialsPrice}
-      permanentAdvancedRefineData={permanentAdvancedRefineData}
-      permanentBoundBookAdvancedRefineData={permanentBoundBookAdvancedRefineData}
-      mokokoAdvancedRefineData={mokokoAdvancedRefineData}
-      mokokoBoundBookAdvancedRefineData={mokokoBoundBookAdvancedRefineData}
-      activeView="calculator"
-    />
-  );
+  return <HomeClient materials={materials} activeView="calculator" />;
 }

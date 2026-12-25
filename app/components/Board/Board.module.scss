@@ -45,6 +45,7 @@ $border-color: #f0f0f0;
   text-align: center;
   padding: 0 10px;
   flex: 1;
+  word-break: keep-all;
 }
 
 .image {
@@ -88,9 +89,53 @@ $border-color: #f0f0f0;
   font-weight: 500;
 }
 
-.filter {
+.strategyLabel {
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #666;
+}
+
+.strategies {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.strategy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 6px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  background-color: #fff;
+  color: #444;
+  font-size: 14px;
   cursor: pointer;
-  @media (min-width: 1056px) {
-    display: none;
+
+  strong {
+    font-size: 16px;
   }
+
+  &:hover {
+    background-color: #f5f5f5;
+  }
+
+  &.active {
+    background-color: #333;
+    border-color: #333;
+    color: #fff;
+  }
+}
+
+.subInfo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding: 10px 0;
+  font-size: 13px;
+  color: #666;
 }

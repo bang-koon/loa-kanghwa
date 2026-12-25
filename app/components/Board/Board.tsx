@@ -1,221 +1,111 @@
-import { useState, useCallback, useEffect } from "react";
+import { useMemo, useState } from "react";
 import Image from "next/image";
 import styles from "./Board.module.scss";
-import { reverseTransformMaterialName } from "@/app/lib/transformMaterialName";
-import debounce from "lodash/debounce";
-import useFilterStore from "@/app/lib/store";
-import {
-  MaterialCost,
-  CalculationResult,
-  AdvancedRefine,
-} from "@/app/lib/types";
+import { calculateSlotRefine, Strategy } from "@/app/lib/slotRefine/calculate";
+import { MATERIAL_ICONS } from "@/app/lib/slotRefine/data";
+import { MaterialPrices } from "@/app/lib/types";
 
 interface BoardProps {
-  calculationResult: CalculationResult;
-  advancedRefineData: AdvancedRefine;
-  materialsPrice: Record<string, number>;
-  owned: Record<string, number>;
-  setOwned: React.Dispatch<React.SetStateAction<Record<string, number>>>;
+  selection: Record<string, Set<number>>;
+  materials: MaterialPrices;
 }
 
-const Board = ({
-  calculationResult,
-  advancedRefineData,
-  materialsPrice,
-  owned,
-  setOwned,
-}: BoardProps) => {
-  const { weapon, armor } = calculationResult;
-  const filter = useFilterStore(state => state.selected);
+const STRATEGIES: { id: Strategy; label: string }[] = [
+  { id: "optimal", label: "최저 비용" },
+  { id: "none", label: "안 넣음" },
+  { id: "always", label: "매번 넣음" },
+];
 
-  const [current, setCurrent] = useState<MaterialCost>({
-    cost: 0,
-    materials: {},
-  });
+const formatNumber = (value: number, maximumFractionDigits = 0) =>
+  value.toLocaleString("ko-KR", { maximumFractionDigits });
 
-  useEffect(() => {
-    // 1. 일반 재련 데이터 (필터링되지 않음)
-    const { weapon, armor, gauntlet } = calculationResult;
-    let totalCost = weapon.cost + armor.cost + (gauntlet?.cost || 0);
-    const totalMaterials: Record<string, number> = { ...weapon.materials };
+const Board = ({ selection, materials: { prices, updatedAt } }: BoardProps) => {
+  const [strategy, setStrategy] = useState<Strategy>("optimal");
+  const [owned, setOwned] = useState<Record<string, number>>({});
 
-    for (const [material, quantity] of Object.entries(armor.materials)) {
-      totalMaterials[material] = (totalMaterials[material] || 0) + quantity;
-    }
-    
-    if (gauntlet) {
-      for (const [material, quantity] of Object.entries(gauntlet.materials)) {
-        totalMaterials[material] = (totalMaterials[material] || 0) + quantity;
-      }
-    }
-
-    // 2. 상급 재련 데이터 (필터링됨)
-    const refineKeys = [
-      "tier3_1",
-      "tier3_2",
-      "tier4_1",
-      "tier4_2",
-      "tier4_3",
-      "tier4_4",
-    ] as const;
-
-    let advancedWeaponCost = 0;
-    const advancedWeaponMaterials: Record<string, number> = {};
-
-    let advancedArmorCost = 0;
-    const advancedArmorMaterials: Record<string, number> = {};
-
-    const addAdvancedMaterials = (category: "weapon" | "armor") => {
-      refineKeys.forEach(key => {
-        if (filter[key]) {
-          const data = advancedRefineData[category]?.[key];
-          if (!data) return;
-
-          if (category === "weapon") {
-            advancedWeaponCost += data.cost;
-            for (const [materialName, quantity] of Object.entries(
-              data.materials
-            )) {
-              advancedWeaponMaterials[materialName] =
-                (advancedWeaponMaterials[materialName] || 0) + quantity;
-            }
-          } else {
-            // category === 'armor'
-            advancedArmorCost += data.cost;
-            for (const [materialName, quantity] of Object.entries(
-              data.materials
-            )) {
-              advancedArmorMaterials[materialName] =
-                (advancedArmorMaterials[materialName] || 0) + quantity;
-            }
-          }
-        }
-      });
-    };
-
-    if (filter.weapon) {
-      addAdvancedMaterials("weapon");
-    }
-    if (filter.armor) {
-      addAdvancedMaterials("armor");
-    }
-
-    // 5부위 증폭은 방어구에만 적용
-    if (filter.fiveParts && filter.armor) {
-      advancedArmorCost *= 5;
-      for (const material in advancedArmorMaterials) {
-        advancedArmorMaterials[material] *= 5;
-      }
-    }
-
-    // 3. 모든 비용과 재료 합산
-    totalCost += advancedWeaponCost + advancedArmorCost;
-
-    for (const material in advancedWeaponMaterials) {
-      totalMaterials[material] =
-        (totalMaterials[material] || 0) + advancedWeaponMaterials[material];
-    }
-    for (const material in advancedArmorMaterials) {
-      totalMaterials[material] =
-        (totalMaterials[material] || 0) + advancedArmorMaterials[material];
-    }
-
-    setCurrent({ cost: totalCost, materials: totalMaterials });
-  }, [filter, calculationResult, advancedRefineData]);
-
-  const [inputValues, setInputValues] = useState<Record<string, number>>(owned);
-
-  const adjustedTotalGold =
-    current.cost -
-    Object.entries(owned).reduce((acc, [name, quantity]) => {
-      if (current.materials[name]) {
-        // 소유량이 필요량보다 많아도 필요량만큼만 차감
-        const appliedQuantity = Math.min(quantity, current.materials[name]);
-        return acc + (appliedQuantity || 0) * (materialsPrice[name] || 0);
-      }
-      return acc;
-    }, 0);
-
-  const debouncedSetOwned = useCallback(
-    debounce((name: string, value: number) => {
-      setOwned(prevOwned => ({
-        ...prevOwned,
-        [name]: value,
-      }));
-    }, 100),
-    []
+  const results = useMemo(
+    () => ({
+      optimal: calculateSlotRefine(selection, prices, "optimal"),
+      none: calculateSlotRefine(selection, prices, "none"),
+      always: calculateSlotRefine(selection, prices, "always"),
+    }),
+    [selection, prices],
   );
 
-  const onChange = (name: string, value: number) => {
-    setInputValues(prevValues => ({
-      ...prevValues,
-      [name]: value,
-    }));
-    debouncedSetOwned(name, value);
+  const current = results[strategy];
+  if (!current.cost) return null;
+
+  const rows = Object.entries(current.materials).filter(([, amount]) => amount > 0);
+  const remainingCost = (name: string, amount: number) => Math.max(0, amount - (owned[name] || 0)) * prices[name];
+  const totalGold = rows.reduce((sum, [name, amount]) => sum + remainingCost(name, amount), 0);
+
+  const handleOwnedChange = (name: string, value: string) => {
+    setOwned(prev => ({ ...prev, [name]: Number(value.replace(/\D/g, "")) }));
   };
 
-  return current.cost ? (
+  return (
     <div className={styles.board}>
+      <div className={styles.strategyLabel}>위대한 불씨 · 위대한 바늘</div>
+      <div className={styles.strategies}>
+        {STRATEGIES.map(({ id, label }) => (
+          <button
+            key={id}
+            type="button"
+            aria-pressed={strategy === id}
+            className={`${styles.strategy} ${strategy === id ? styles.active : ""}`}
+            onClick={() => setStrategy(id)}
+          >
+            <span>{label}</span>
+            <strong>{formatNumber(results[id].cost)}</strong>
+          </button>
+        ))}
+      </div>
       <div className={styles.materialContainer}>
         <div className={styles.materialHeader}>
-          <div className={`${styles.image} ${styles.cell}`}>
-          </div>
-          <div className={`${styles.cell} ${styles.materialNameCell}`}>
-            재료명
-          </div>
-          <div className={`${styles.cell} ${styles.requiredAmountCell}`}>
-            필요량
-          </div>
+          <div className={`${styles.image} ${styles.cell}`}></div>
+          <div className={styles.cell}>재료명</div>
+          <div className={styles.cell}>필요량</div>
           <div className={styles.cell}>소유량</div>
           <div className={styles.cell}>재료별 가격(개당)</div>
         </div>
-        {Object.entries(current.materials).map(([name, value], index) => {
-          const transformedName = reverseTransformMaterialName(name);
-          return (
-            <div key={index} className={styles.materialColumn}>
-              <div className={`${styles.image} ${styles.cell}`}>
-                <Image
-                  src={`/images/${name}.png`}
-                  alt={name}
-                  width={44}
-                  height={44}
-                />
-              </div>
-              <div className={styles.cell}>{transformedName}</div>
-              <div className={styles.cell}>
-                {value.toLocaleString(undefined, { maximumFractionDigits: 0 })}
-              </div>
-              <div className={styles.cell}>
-                <input
-                  className={styles.owned}
-                  type="text"
-                  value={inputValues[name] || ""}
-                  onChange={e => onChange(name, parseInt(e.target.value))}
-                />
-              </div>
-              <div className={styles.materialPriceCell}>
-                {(
-                  Math.max(0, value - (owned[name] || 0)) * materialsPrice[name]
-                ).toLocaleString(undefined, { maximumFractionDigits: 0 })}
-                <br />
-                <div className={styles.peacePrice}>
-                  {` (${(materialsPrice[name] || 0).toLocaleString(undefined, {
-                    maximumFractionDigits: 2,
-                  })})`}
-                </div>
-              </div>
+        {rows.map(([name, amount]) => (
+          <div key={name} className={styles.materialColumn}>
+            <div className={`${styles.image} ${styles.cell}`}>
+              <Image src={MATERIAL_ICONS[name]} alt="" width={44} height={44} unoptimized />
             </div>
-          );
-        })}
+            <div className={styles.cell}>{name}</div>
+            <div className={styles.cell}>{formatNumber(amount)}</div>
+            <div className={styles.cell}>
+              <input
+                className={styles.owned}
+                type="text"
+                inputMode="numeric"
+                aria-label={`${name} 소유량`}
+                value={owned[name] || ""}
+                onChange={e => handleOwnedChange(name, e.target.value)}
+              />
+            </div>
+            <div className={styles.materialPriceCell}>
+              {formatNumber(remainingCost(name, amount))}
+              <div className={styles.peacePrice}>({formatNumber(prices[name], 2)})</div>
+            </div>
+          </div>
+        ))}
       </div>
-      <div className={styles.totalGold}>
-        평균 비용:{" "}
-        {adjustedTotalGold.toLocaleString(undefined, {
-          maximumFractionDigits: 0,
-        })}
+      <div className={styles.subInfo}>
+        <span>실링 {formatNumber(current.silver)}</span>
+        <span>
+          시세 기준{" "}
+          {new Date(updatedAt).toLocaleString("ko-KR", {
+            timeZone: "Asia/Seoul",
+            dateStyle: "short",
+            timeStyle: "short",
+          })}
+        </span>
       </div>
+      <div className={styles.totalGold}>평균 비용: {formatNumber(totalGold)}</div>
     </div>
-  ) : null;
+  );
 };
 
 export default Board;
