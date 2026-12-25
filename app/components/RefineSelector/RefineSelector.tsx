@@ -115,7 +115,7 @@ const RefineSelector = ({ selection, setSelection }: RefineSelectorProps) => {
           <span className={styles.noticeTitle}>Notice</span>
         </div>
         <div className={styles.noticeContent}>
-          <span>• 일부 수치는 비공식 자료 기준이며 실제와 다를 수 있습니다.</span>
+          <span>• 비용은 평균값 기준입니다.</span>
         </div>
       </div>
     </div>

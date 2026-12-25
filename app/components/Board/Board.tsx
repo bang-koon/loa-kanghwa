@@ -12,8 +12,8 @@ interface BoardProps {
 
 const STRATEGIES: { id: Strategy; label: string }[] = [
   { id: "optimal", label: "최저 비용" },
-  { id: "none", label: "안 넣음" },
-  { id: "always", label: "매번 넣음" },
+  { id: "none", label: "노숨" },
+  { id: "always", label: "풀숨" },
 ];
 
 const formatNumber = (value: number, maximumFractionDigits = 0) =>
