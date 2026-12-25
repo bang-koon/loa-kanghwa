@@ -193,19 +193,7 @@ const Reward = () => {
               기준입니다. (2026.12.24 확인)
             </span>
             <span>• 골드 보상은 캐릭터당 주 2회까지 받을 수 있습니다.</span>
-            {viewMode === "classic" && (
-              <span>
-                • 보상 재료 수량은 공식 발표가 없어 팬사이트{" "}
-                <a href="https://loalogol.kr" target="_blank" rel="noreferrer">
-                  로아로골
-                </a>
-                과{" "}
-                <a href="https://loacheck.com/raid-info" target="_blank" rel="noreferrer">
-                  로아체크
-                </a>
-                에서 일치한 값을 사용합니다. 실제 게임과 다를 수 있습니다.
-              </span>
-            )}
+            {viewMode === "classic" && <span>• 보상 재료 수량은 실제 게임과 다를 수 있습니다.</span>}
             <span>• 장비와 장신구 획득 수량은 확인되지 않아 표시하지 않습니다.</span>
           </div>
         </div>
