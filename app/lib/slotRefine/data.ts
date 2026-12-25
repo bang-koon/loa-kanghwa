@@ -18,7 +18,6 @@ export const JANGIN_DIVIDER = 2.15;
 export const BOOSTER_MULTIPLIER = 2;
 
 export const SLOTS: { name: string; category: SlotCategory }[] = [
-  { name: "무기", category: "weapon" },
   { name: "완갑", category: "gauntlet" },
   { name: "투구", category: "armor" },
   { name: "견갑", category: "armor" },
@@ -26,6 +25,7 @@ export const SLOTS: { name: string; category: SlotCategory }[] = [
   { name: "하의", category: "armor" },
   { name: "장갑", category: "armor" },
   { name: "허리띠", category: "armor" },
+  { name: "무기", category: "weapon" },
 ];
 
 export const GOLD = "골드";
