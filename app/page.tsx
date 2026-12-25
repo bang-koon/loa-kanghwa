@@ -28,7 +28,7 @@ export default async function Home() {
       <section className={styles.infoSection}>
         <h2>ㅤ공지</h2>
         <p>ㅤ • 위대한 불씨·바늘을 넣을 때와 안 넣을 때를 비교해 가장 싼 평균 비용을 보여줍니다.</p>
-        <p>ㅤ • 2부 업데이트에 맞춰 마력 주입 계산기, 보석 비용 계산기, 샤르니에 레이드 보상 등이 추가될 예정입니다.</p>
+        <p>ㅤ • 2부 업데이트에 맞춰 마력 주입 계산기, 샤르니에 레이드 보상 등이 추가될 예정입니다.</p>
         {/* <Link href="/notices" className={styles.moreLink}>
           더 많은 공지 보기
         </Link> */}
